@@ -1,0 +1,393 @@
+.template-panel {
+  background: var(--bg-card, #fff);
+  border: 1px solid var(--border-cell, #e4e4e4);
+  border-radius: 8px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tp-header {
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--border-cell, #eee);
+  flex-shrink: 0;
+}
+.tp-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary, #222);
+  margin-bottom: 2px;
+}
+.tp-sub {
+  font-size: 10px;
+  color: var(--text-secondary, #bbb);
+}
+
+.tp-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.tp-new-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1.5px solid var(--accent, #b39ddb);
+  background: transparent;
+  color: var(--accent, #b39ddb);
+  font-size: 18px;
+  font-weight: 300;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.12s, color 0.12s;
+  flex-shrink: 0;
+}
+.tp-new-btn:hover {
+  background: var(--accent, #b39ddb);
+  color: #fff;
+}
+
+/* 목록 */
+.tp-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tp-empty {
+  font-size: 11px;
+  color: var(--text-secondary, #ccc);
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+/* 템플릿 아이템 */
+.tp-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border-cell, rgba(0,0,0,0.08));
+  background: rgba(0,0,0,0.02);
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 0.12s, transform 0.1s;
+  font-size: 12px;
+  color: var(--text-primary, #333);
+}
+.tp-item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+}
+.tp-item:active { cursor: grabbing; opacity: 0.6; }
+
+.tp-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+.tp-item-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tp-remove {
+  font-size: 9px;
+  color: var(--text-secondary, #ccc);
+  padding: 2px 4px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.1s, color 0.1s;
+}
+.tp-item:hover .tp-remove { opacity: 1; }
+.tp-remove:hover { color: #e53935; }
+
+/* 색상 팝업 */
+.tp-color-wrap { position: relative; flex-shrink: 0; }
+.tp-color-btn {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border-cell, #ddd);
+  background: var(--bg-cell, #f5f5f5);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; color: var(--text-secondary, #bbb);
+  transition: transform 0.12s;
+}
+.tp-color-btn:hover { transform: scale(1.1); }
+.tp-color-btn.has-color { border-width: 2.5px; }
+.tp-color-backdrop { position: fixed; inset: 0; z-index: 199; }
+.tp-color-popup {
+  position: absolute;
+  top: calc(100% + 5px); left: 0;
+  display: flex; gap: 5px; align-items: center;
+  background: var(--modal-bg, #fff);
+  border: 1px solid var(--border-cell, #e8e8e8);
+  border-radius: 8px;
+  padding: 6px 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  z-index: 200;
+}
+.tp-color-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.tp-color-dot:hover { transform: scale(1.2); }
+.tp-color-dot.active { border-color: rgba(0,0,0,0.3); }
+.tp-color-dot.no-color {
+  background: var(--bg-cell,#f0f0f0) !important;
+  font-size: 8px; color: var(--text-secondary,#aaa);
+  display: flex; align-items: center; justify-content: center;
+  border-color: var(--border-cell,#ddd);
+}
+
+/* ── 템플릿 메모 있음 아이콘 ── */
+.tp-has-note {
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-right: 2px;
+}
+
+/* ── 템플릿 상세 편집 모달 ── */
+.tdm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 20px;
+  backdrop-filter: blur(2px);
+}
+
+.tdm-box {
+  background: var(--modal-bg, #fff);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  animation: tdmIn 0.18s ease;
+  overflow: hidden;
+}
+@keyframes tdmIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.tdm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--border-cell, #eee);
+  gap: 8px;
+}
+.tdm-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.tdm-name-input {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary, #222);
+  min-width: 0;
+}
+.tdm-name-input::placeholder { color: var(--text-secondary, #bbb); }
+
+.tdm-close {
+  font-size: 12px;
+  color: var(--text-secondary, #aaa);
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+.tdm-close:hover { background: rgba(0,0,0,0.07); }
+
+.tdm-section {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-cell, #f0f0f0);
+}
+.tdm-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary, #aaa);
+  margin-bottom: 7px;
+  letter-spacing: 0.04em;
+}
+.tdm-textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border-cell, #e0e0e0);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  background: var(--bg-cell, #fafafa);
+  color: var(--text-primary, #333);
+  font-family: inherit;
+  transition: border-color 0.12s;
+}
+.tdm-textarea:focus { border-color: var(--accent, #b39ddb); }
+
+.tdm-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+}
+.tdm-delete {
+  font-size: 12px;
+  color: #e53935;
+  border: 1px solid #ffcdd2;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.12s;
+}
+.tdm-delete:hover { background: #fce4e4; }
+
+.tdm-save {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent, #b39ddb);
+  border: none;
+  padding: 5px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.tdm-save:hover { background: var(--accent-hover, #9575cd); }
+
+.tdm-note-hint {
+  font-size: 10px;
+  color: var(--accent, #b39ddb);
+  margin-top: 6px;
+  opacity: 0.8;
+}
+
+/* ── 템플릿 모달 투두 ── */
+.tdm-todo-input {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.tdm-todo-field {
+  flex: 1;
+  padding: 5px 10px;
+  border: 1px solid var(--border-cell, #e0e0e0);
+  border-radius: 7px;
+  font-size: 12px;
+  outline: none;
+  background: var(--bg-cell, #fafafa);
+  color: var(--text-primary, #333);
+  transition: border-color 0.12s;
+}
+.tdm-todo-field:focus { border-color: var(--accent, #b39ddb); }
+.tdm-todo-add {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  background: var(--accent, #b39ddb);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 300;
+  cursor: pointer;
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+.tdm-todo-add:hover { background: var(--accent-hover, #9575cd); }
+
+.tdm-todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tdm-todo-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--bg-cell, #f8f8f8);
+  font-size: 12px;
+}
+.tdm-todo-text {
+  flex: 1;
+  color: var(--text-primary, #333);
+}
+.tdm-todo-del {
+  font-size: 10px;
+  color: var(--text-secondary, #ccc);
+  padding: 2px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.1s, color 0.1s;
+}
+.tdm-todo-item:hover .tdm-todo-del { opacity: 1; }
+.tdm-todo-del:hover { color: #e53935; }
+.tdm-todo-empty {
+  font-size: 11px;
+  color: var(--text-secondary, #ccc);
+  padding: 4px 0;
+  text-align: center;
+}
+
+/* ── 템플릿 아이템 레이아웃 개선 ── */
+.tp-item-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.tp-item-time {
+  font-size: 10px;
+  color: var(--accent, #b39ddb);
+  font-weight: 500;
+}
+.tp-item-icons {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}

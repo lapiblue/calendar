@@ -1,0 +1,39 @@
+/* CSS 변수 기본값 (파스텔 테마) */
+:root {
+  --app-bg: linear-gradient(135deg, #f0f4ff 0%, #fce4ec 100%);
+  --header-bg: #ffffff;
+  --header-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --bg-card: #ffffff;
+  --bg-cell: #fafafa;
+  --bg-cell-hover: #f5f0ff;
+  --bg-today: #f0f7ff;
+  --border-cell: #f0e8f8;
+  --border-today: #b39ddb;
+  --text-primary: #333;
+  --text-secondary: #999;
+  --accent: #b39ddb;
+  --accent-hover: #9575cd;
+  --sun-color: #e91e8c;
+  --sat-color: #7986cb;
+  --chip-bg: rgba(179,157,219,0.15);
+  --title-gradient: linear-gradient(90deg, #b39ddb, #f48fb1);
+  --modal-bg: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}

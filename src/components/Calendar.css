@@ -1,0 +1,443 @@
+/* ════════════════════════════════
+   MINIMAL TABLE CALENDAR
+   ════════════════════════════════ */
+
+.calendar-wrap {
+  background: var(--bg-card, #fff);
+  overflow: hidden;
+}
+
+/* ── 헤더 ── */
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 16px 0;
+}
+
+.cal-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cal-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary, #111);
+  letter-spacing: -0.01em;
+}
+
+.today-btn {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary, #aaa);
+  border: 1px solid var(--border-cell, #e0e0e0);
+  padding: 2px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  background: none;
+  transition: color 0.12s, border-color 0.12s;
+}
+.today-btn:hover {
+  color: var(--text-primary, #333);
+  border-color: var(--text-secondary, #999);
+}
+
+.nav-btn {
+  font-size: 16px;
+  color: var(--text-secondary, #bbb);
+  padding: 0 6px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.12s;
+}
+.nav-btn:hover { color: var(--text-primary, #333); }
+
+/* ── 요일 헤더 ── */
+.day-headers {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1.5px solid var(--text-secondary, #ccc);
+  border-bottom: 1px solid var(--border-cell, #e4e4e4);
+}
+
+.day-header {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #bbb);
+  padding: 7px 0;
+}
+.day-header.sun { color: var(--sun-color, #e57373); }
+.day-header.sat { color: var(--sat-color, #90a4ae); }
+
+/* ── 날짜 그리드 ── */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--border-cell, #e4e4e4);
+}
+
+/* 셀: 선만 남기고 둥글기·배경·그림자 제거 */
+.cal-cell {
+  height: 108px;
+  border-right: 1px solid var(--border-cell, #e4e4e4);
+  border-bottom: 1px solid var(--border-cell, #e4e4e4);
+  padding: 5px 6px 3px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--bg-cell, #fff);
+  overflow: hidden;
+  transition: background 0.1s;
+}
+/* 각 행의 마지막 셀(7번째) 오른쪽 선 제거 */
+.cal-cell:nth-child(7n) { border-right: none; }
+
+.cal-cell:hover { background: var(--bg-cell-hover, #f9f9f9); }
+
+/* 빈 셀 */
+.cal-cell.empty {
+  cursor: default;
+  background: var(--bg-cell, #fafafa);
+  opacity: 0.35;
+  border-bottom: 1px solid var(--border-cell, #e4e4e4);
+}
+.cal-cell.empty:hover { background: var(--bg-cell, #fafafa); }
+
+/* 오늘 셀: 배경만 살짝 */
+.cal-cell.today { background: var(--bg-today, #f4f8ff) !important; }
+/* 오늘 날짜 숫자: 동그란 배지 */
+.cal-cell.today .cal-day-num {
+  background: var(--border-today, #4a7fe8);
+  color: #fff !important;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 드래그 오버 */
+.cal-cell.drag-over {
+  background: rgba(74,127,232,0.06) !important;
+  outline: 1.5px dashed var(--accent, #4a7fe8);
+  outline-offset: -2px;
+}
+
+/* 리사이즈 미리보기 */
+.cal-cell.resize-over { background: rgba(163,212,255,0.12) !important; }
+
+/* 일/토 날짜 색 */
+.cal-cell.sun .cal-day-num { color: var(--sun-color, #e57373); }
+.cal-cell.sat .cal-day-num { color: var(--sat-color, #90a4ae); }
+.cal-cell.today.sun .cal-day-num,
+.cal-cell.today.sat .cal-day-num { color: #fff !important; }
+
+/* ── 셀 내부 ── */
+.cal-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  margin-bottom: 1px;
+}
+
+.cal-top-right {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.cal-day-num {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary, #555);
+  line-height: 1;
+  min-width: 20px;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 날씨 링크 */
+.cal-weather-link {
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.12s;
+}
+.cal-weather-link:hover { transform: scale(1.2); }
+
+/* 기분 이모지 */
+.cal-mood-emoji {
+  font-size: 11px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ── 이벤트 칩 ── */
+.cal-event-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 400;
+  padding: 1px 16px 1px 5px;
+  border-radius: 2px;
+  white-space: nowrap;
+  overflow: visible;
+  color: var(--text-primary, #333);
+  cursor: grab;
+  user-select: none;
+  background: rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.1);
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: filter 0.1s;
+}
+.cal-event-chip:hover { filter: brightness(0.94); }
+.cal-event-chip:active { cursor: grabbing; opacity: 0.5; }
+
+/* 색상 원 */
+.chip-color-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+/* ── 멀티데이 칩 ── */
+.multi-day-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  padding: 1px 16px 1px 5px;
+  border-radius: 2px 0 0 2px;
+  white-space: nowrap;
+  overflow: visible;
+  color: var(--text-primary, #333);
+  cursor: grab;
+  user-select: none;
+  background: var(--chip-bg, rgba(0,0,0,0.04));
+  z-index: 2;
+  flex-shrink: 0;
+  width: calc(var(--span, 1) * 100% + (var(--span, 1) - 1) * 1px);
+  max-width: calc(var(--span, 1) * 100% + (var(--span, 1) - 1) * 1px);
+}
+.multi-day-chip.resizing { opacity: 0.65; }
+
+.multi-day-continue {
+  position: relative;
+  height: 16px;
+  border-radius: 0;
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+.multi-day-end { border-radius: 0 2px 2px 0; }
+
+/* ── 리사이즈 핸들 ── */
+.chip-resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 7px;
+  height: 100%;
+  cursor: col-resize;
+  background: rgba(0,0,0,0.1);
+  border-radius: 0 2px 2px 0;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.cal-event-chip:hover .chip-resize-handle,
+.multi-day-chip:hover .chip-resize-handle,
+.multi-day-end:hover .chip-resize-handle { opacity: 1; }
+
+/* +N 더보기 */
+.cal-event-more {
+  font-size: 9px;
+  color: var(--text-secondary, #bbb);
+  padding-left: 5px;
+}
+
+/* ── 그리드 + 오버레이 컨테이너 ── */
+.grid-wrapper {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+/* ── 단일 이벤트 영역 ── */
+.single-events-area {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ── 멀티데이 오버레이 막대 ── */
+.multi-bar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 20px 0 6px;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(0,0,0,0.7);
+  cursor: grab;
+  user-select: none;
+  pointer-events: all;
+  z-index: 10;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: filter 0.1s, opacity 0.1s;
+  border-radius: 0;
+
+}
+.multi-bar:hover { filter: brightness(0.88); }
+.multi-bar:active { cursor: grabbing; opacity: 0.4; }
+
+/* 시작 세그먼트: 왼쪽만 둥글게 */
+.multi-bar.bar-start { border-radius: 3px 0 0 3px; }
+/* 끝 세그먼트: 오른쪽만 둥글게 */
+.multi-bar.bar-end   { border-radius: 0 3px 3px 0; }
+/* 하루짜리(시작=끝): 양쪽 둥글게 */
+.multi-bar.bar-start.bar-end { border-radius: 3px; }
+
+.multi-bar.bar-resizing { opacity: 0.6; }
+
+/* 리사이즈 핸들 */
+.multi-bar .chip-resize-handle {
+  position: absolute;
+  right: 0; top: 0;
+  width: 8px; height: 100%;
+  cursor: col-resize;
+  background: rgba(0,0,0,0.12);
+  border-radius: 0 3px 3px 0;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.multi-bar:hover .chip-resize-handle { opacity: 1; }
+
+/* ── 년/월 클릭 버튼 ── */
+.cal-title-wrap {
+  position: relative;
+}
+.cal-title-btn {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary, #111);
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background 0.12s;
+  letter-spacing: -0.01em;
+}
+.cal-title-btn:hover { background: var(--bg-cell-hover, #f0f0f0); }
+.cal-title-caret {
+  font-size: 10px;
+  color: var(--text-secondary, #aaa);
+  margin-top: 1px;
+}
+
+/* ── YearMonthPicker 팝업 ── */
+.ymp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+}
+.ymp-popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--modal-bg, #fff);
+  border: 1px solid var(--border-cell, #e4e4e4);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.13);
+  z-index: 100;
+  padding: 12px;
+  min-width: 220px;
+  animation: ympIn 0.15s ease;
+}
+@keyframes ympIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+.ymp-year-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.ymp-arr {
+  font-size: 16px;
+  color: var(--text-secondary, #aaa);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 6px;
+  transition: background 0.12s, color 0.12s;
+}
+.ymp-arr:hover { background: var(--bg-cell-hover, #f0f0f0); color: var(--text-primary, #333); }
+.ymp-year-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary, #222);
+}
+
+.ymp-month-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.ymp-month-btn {
+  padding: 6px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary, #333);
+  background: none;
+  border: 1.5px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s, color 0.1s;
+  text-align: center;
+}
+.ymp-month-btn:hover { background: var(--bg-cell-hover, #f0f0f0); }
+.ymp-month-btn.current {
+  border-color: var(--border-cell, #ddd);
+  color: var(--text-secondary, #999);
+}
+.ymp-month-btn.selected {
+  background: var(--accent, #b39ddb);
+  color: #fff;
+  border-color: transparent;
+  font-weight: 700;
+}
+

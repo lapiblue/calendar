@@ -1,0 +1,69 @@
+.weather-bar {
+  background: white;
+  border-radius: 16px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.weather-bar.loading {
+  color: #888;
+  font-size: 14px;
+  justify-content: center;
+}
+
+.weather-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  white-space: nowrap;
+  min-width: 60px;
+}
+
+.weather-days {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.weather-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #f8f9fa;
+  min-width: 44px;
+  transition: background 0.2s;
+}
+
+.weather-day.today {
+  background: #e8f4fd;
+  border: 1.5px solid #90caf9;
+}
+
+.day-label {
+  font-size: 11px;
+  color: #888;
+  font-weight: 600;
+}
+
+.weather-day.today .day-label {
+  color: #1976d2;
+}
+
+.weather-emoji {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.temp {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+}

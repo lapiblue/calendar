@@ -1,0 +1,71 @@
+.trp-wrap { display: flex; flex-direction: column; gap: 6px; }
+
+.trp-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trp-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary, #aaa);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.trp-toggle {
+  font-size: 11px;
+  color: var(--text-secondary, #aaa);
+  border: 1px solid var(--border-cell, #ddd);
+  padding: 3px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+.trp-toggle.on {
+  color: var(--accent, #b39ddb);
+  border-color: var(--accent, #b39ddb);
+  font-weight: 600;
+}
+.trp-clear {
+  font-size: 10px;
+  color: var(--text-secondary, #bbb);
+  border: none; background: transparent;
+  cursor: pointer; padding: 2px 5px; border-radius: 4px;
+  transition: color 0.12s;
+  flex-shrink: 0;
+}
+.trp-clear:hover { color: #e53935; }
+
+.trp-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 0 2px;
+}
+.trp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trp-sub {
+  font-size: 10px;
+  color: var(--text-secondary, #bbb);
+  width: 22px;
+  flex-shrink: 0;
+  text-align: right;
+}
+.trp-range {
+  flex: 1;
+  accent-color: var(--accent, #b39ddb);
+  cursor: pointer;
+  height: 3px;
+}
+.trp-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent, #b39ddb);
+  min-width: 38px;
+  text-align: right;
+}

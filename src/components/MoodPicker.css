@@ -1,0 +1,65 @@
+/* ── 기본 (DayPanel용 compact) ── */
+.mood-picker {
+  display: flex;
+  gap: 4px;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  margin: 4px 0;
+}
+
+.mood-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-cell, #e8e8e8);
+  background: var(--bg-cell, #fafafa);
+  transition: all 0.15s;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.mood-btn:hover {
+  border-color: var(--text-secondary, #bbb);
+  background: var(--bg-cell-hover, #f0f0f0);
+  transform: translateY(-1px);
+}
+
+.mood-btn.active {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.mood-emoji {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.mood-label {
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--text-secondary, #888);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  text-align: center;
+}
+
+/* ── compact 모드 (우측 패널용) ── */
+.mood-picker-compact {
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.mood-btn-compact {
+  padding: 4px 6px;
+  border-radius: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.mood-btn-compact .mood-emoji {
+  font-size: 16px;
+}
