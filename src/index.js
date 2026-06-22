@@ -9,3 +9,4 @@ root.render(
     <App />
   </React.StrictMode>
 );
+// 이 파일은 Claude(Anthropic)의 도움을 받아 작성되었습니다. https://claude.ai

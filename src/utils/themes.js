@@ -106,3 +106,4 @@ export const THEMES = [
 ];
 
 export const getTheme = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
+// 이 파일은 Claude(Anthropic)의 도움을 받아 작성되었습니다. https://claude.ai

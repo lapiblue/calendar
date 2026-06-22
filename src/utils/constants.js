@@ -97,3 +97,4 @@ export const YOUTUBE_SUGGESTIONS = {
     { title: '비 오는 날 음악', query: '비오는날 감성 음악 플레이리스트' },
   ],
 };
+// 이 파일은 Claude(Anthropic)의 도움을 받아 작성되었습니다. https://claude.ai
